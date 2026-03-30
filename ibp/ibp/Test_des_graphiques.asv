@@ -1,0 +1,25 @@
+%Z =[1 0 0 0; 1 0 0 0; 1 1 0 0; 0 0 1 1; 0 0 1 0; 0 0 0 1];  %c'est la seule matrice que je peux déterminer
+
+
+N = 6;                  % nb de variables observées
+T = 100;                % nb de "patients" qu'on observe
+alpha = 2;              
+lambda = 0.8;            
+epsilon = 0.1;           
+p = 0.4;                 
+num_samples = 20000;
+
+[X,Z,Y] = generate_test_data(N,T,alpha,lambda,epsilon,p); %je pourrai mettre Z au milieu et enlever la première ligne ça marcherait encore
+[Z_sample, Y_sample, lP_sample, K_sample, alpha_sample, epsilon_sample, lambda_sample, p_sample] = hyper_sampler(X,num_samples,Y,Z,alpha,epsilon,lambda,p);
+
+%[Ek, EZZt] = inferstats(Z_sample,Z,1,1);
+
+% run the RJMCMC sampler
+%[Z_sample, Y_sample, lP_sample, K_sample, alpha_sample, epsilon_sample, lambda_sample, p_sample] = rjmcmc_sampler(X,num_samples,1,Y,Z,alpha,epsilon,lambda,p);
+% je crois qu'il faut ajouter la fonction particle_filter pour en plus
+
+% avoir le temps sur les plots mais en tou cas elle trace pas les erreurs
+%num_particles = 1000;   % number of particles to use in the SIS sampler
+
+% run the SIS sampler
+%[Zparticles, Yparticles] = particle_filter(X,Z,Y,alpha,epsilon,lambda,p,num_particles);
